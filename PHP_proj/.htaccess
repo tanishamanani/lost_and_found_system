@@ -1,0 +1,10 @@
+# Prevent direct public access to environment and hidden configuration files
+<FilesMatch "^\.(env|htaccess|gitignore)">
+    <IfModule mod_authz_core.c>
+        Require all denied
+    </IfModule>
+    <IfModule !mod_authz_core.c>
+        Order allow,deny
+        Deny from all
+    </IfModule>
+</FilesMatch>

@@ -1,0 +1,29 @@
+# Protect sensitive directories and configuration files on InfinityFree htdocs
+<FilesMatch "^\.(env|htaccess|gitignore)|^(composer\.(json|lock)|phpunit\.xml\.dist|preload\.php|spark)$">
+    <IfModule mod_authz_core.c>
+        Require all denied
+    </IfModule>
+    <IfModule !mod_authz_core.c>
+        Order allow,deny
+        Deny from all
+    </IfModule>
+</FilesMatch>
+
+<IfModule mod_rewrite.c>
+    Options -Indexes
+    RewriteEngine On
+
+    # Block direct HTTP access to internal CodeIgniter directories
+    RewriteRule ^(app|vendor|writable|tests)(/|$) - [F,L,NC]
+
+    # Redirect root domain to the Core PHP frontend homepage so relative CSS/JS/images resolve under /PHP_proj/
+    RewriteRule ^$ /PHP_proj/index.php [R=302,L]
+
+    # Pass through existing files and directories (including /PHP_proj/)
+    RewriteCond %{REQUEST_FILENAME} -f [OR]
+    RewriteCond %{REQUEST_FILENAME} -d
+    RewriteRule ^ - [L]
+
+    # Route all other requests to CodeIgniter front controller
+    RewriteRule ^(.*)$ index.php/$1 [L]
+</IfModule>

@@ -1,0 +1,44 @@
+.image-container {
+    position: relative;
+    display: inline-block; /* Allows the container to wrap the image */
+}
+
+.user-icon {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;   /* circle */
+    object-fit: cover;    /* keeps aspect ratio */
+    cursor: pointer;
+    margin-top: 5px;      /* small alignment tweak */
+}
+
+/* Initially hide the menu */
+.menu {
+    display: none;
+    position: absolute;
+    top: 100%; /* Position below the image */
+    left: 0;
+    z-index: 10;
+    background-color: #fff;
+    border: 1px solid #ccc;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.2);
+    padding: 10px;
+    list-style: none;
+}
+
+.menu ul {
+    list-style-type: none;
+    margin: 0;
+    padding: 0;
+}
+
+.menu ul li a {
+    display: block;
+    padding: 8px 12px;
+    text-decoration: none;
+    color: #333;
+}
+
+.menu ul li a:hover {
+    background-color: #f0f0f0;
+}
